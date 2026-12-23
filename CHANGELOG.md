@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Mac admin panel: `MetricTile`, `SalesLineCard`, `ShareDonutCard`, `OrderMiniRow`, `ProductCatalogCard`, `SectionCatalogCard`, `PromotionCard`, `CardCarousel`, `OrderCalendarCard`, `TintedOrderSurface`, `RatingSummaryPanel`, `DetailRow`, `AddressRow`, `AdminTableColumns`, `AdminTableRows`, `AdminTableRowButton`, `AdminTableDivider`, `RefreshButton`, `InspectorToggleButton`.
+- Mac editors: `EditorLayout`, `EditorPage`, `EditorSection`, `EditorRow`, `EditorTextField`, `TextFieldRow`, `NumberField`, `EditorSidebarSection`, `EditorSummaryRow`.
+- `CardDetailPages` replaces a catalog with an opened card and moves a photo between them.
+- Added `.capsule` and `.circle` button styles with `.buttonLoading(_:)`, which were part of DesignKit.
+- `StarRating` takes an `emptyTint`.
+
 ## 0.4.1
 
 - The selected house and the highlight of `FloatingTabBar`, and the outline of `FieldTile`, no longer fade on Liquid Glass.

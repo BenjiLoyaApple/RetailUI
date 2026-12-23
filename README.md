@@ -5,7 +5,7 @@
 ![iOS 26 · macOS 26](https://img.shields.io/badge/iOS_26_·_macOS_26-lightgrey?logo=apple)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-SwiftUI components for a store app, from the catalog to the packed order. More than sixty parts that look like one design: product and category cards, photos cut out of their white background, a receipt, a checkout button that turns into a spinner, orders on a map, a loyalty card that catches the light, and the tiles of an admin panel.
+SwiftUI components for a store app, from the catalog to the packed order. More than ninety parts that look like one design: product and category cards, photos cut out of their white background, a receipt, a checkout button that turns into a spinner, orders on a map, a loyalty card that catches the light, and the tiles of an admin panel.
 
 <p align="center">
   <picture>
@@ -26,7 +26,7 @@ SwiftUI components for a store app, from the catalog to the packed order. More t
 | [Installation](#installation) | [Setup](#setup) · [Rules](#rules) |
 | [Catalog and products](#catalog-and-products) | `BentoGrid` `CategoryCard` `ProductCard` `ProductGrid` `PriceLabel` |
 | [Product photos](#product-photos) | `CutoutImage` `ProductCutout` |
-| [Buttons](#buttons) | `LoadingBottomButton` `BottomButton` `ActionPill` `FavoriteButton` `ContactIcon` `TileIcon` |
+| [Buttons](#buttons) | `LoadingBottomButton` `BottomButton` `.capsule` `.circle` `ActionPill` `FavoriteButton` `ContactIcon` `TileIcon` |
 | [Chips and controls](#chips-and-controls) | `ChoiceChip` `FlowLayout` `QuantityStepper` `SwitchTile` |
 | [Forms](#forms) | `FieldTile` `InputTile` `MoneyTile` `DateTile` `PhotoPickTile` |
 | [Checkout](#checkout) | `ReceiptCard` `ReceiptItemRow` `AddressTile` `AddTile` `PackingBag` |
@@ -34,6 +34,7 @@ SwiftUI components for a store app, from the catalog to the packed order. More t
 | [Loyalty](#loyalty) | `LoyaltyCard` `VipBanner` |
 | [Navigation and sections](#navigation-and-sections) | `FloatingTabBar` `GlassSearchBar` `TitleTabStrip` `SectionStack` `SectionHeader` `RetryView` |
 | [Admin panel](#admin-panel) | `RevenueTile` `SalesChartTile` `AdminTile` `AdminOrderCard` `PersonCard` `StatTile` `ShareRow` `StockBadge` |
+| [Mac admin panel](#mac-admin-panel) | `MetricTile` `SalesLineCard` `ShareDonutCard` `OrderMiniRow` `ProductCatalogCard` `PromotionCard` `OrderCalendarCard` `AdminTableColumns` `EditorLayout` |
 | [Reviews and details](#reviews-and-details) | `RatingDistribution` `StarRating` `StarPicker` `StackedInfoRow` `NoteTile` |
 | [Cards, badges and pickers](#cards-badges-and-pickers) | `Card` `.card()` `Badge` `ChipPicker` `.pressable` |
 | [Messages and loading](#messages-and-loading) | `Toast` `.skeleton()` |
@@ -56,7 +57,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.4.0")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.5.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])
@@ -98,7 +99,7 @@ ScrollView {
 
 - **Map your data at the call site.** A component never takes a model. This keeps it easy to preview and to use twice.
 - **Cards don't contain their own tap.** Wrap a card in a `Button`; `.buttonStyle(.pressable)` makes it shrink under the finger.
-- **Texts are shown as they are.** Pass `String(localized:)`. Only `SectionStack` takes a localized literal.
+- **Texts are shown as they are.** Pass `String(localized:)`. Only `SectionStack`, `Card`, `Badge` and `DetailRow` take a localized literal.
 - **Money is text or minor units.** A still price is a `String`. Where digits roll, pass an `Int` and a `format` closure.
 - **The accent is a parameter.** It is orange by default; pass `tint:` to change it.
 - **Reduce Motion** is followed by the components on their own. For `.fog` and its variants pass `scales: !reduceMotion`, and don't trigger `ParticleBurst` while it is on.
@@ -208,6 +209,7 @@ LoadingBottomButton(title: "Place Order · $120", phase: phase, tint: .orange, f
 | --- | --- |
 | `LoadingBottomButton` | The main action of a screen that takes time. The title rolls when a price in it changes. |
 | `BottomButton` | The main action that happens at once. As wide as the screen. |
+| `.buttonStyle(.capsule)`, `.circle` | Glass buttons for a Mac window or a toolbar. `.capsule(.contrast)` and `.capsule(.tint)` fill them, `.buttonLoading(_:)` shows a spinner. |
 | `ActionPill` | A small action inside a card, with its own spinner. It is a label: wrap it in a `Button`. |
 | `FavoriteButton` | The heart on a photo. |
 | `ContactIcon` | A round call or message button. `isProminent` fills it with `tint`. |
@@ -547,6 +549,77 @@ SalesChartTile(title: "Sales", total: 428_000, days: days, calendar: storeCalend
 
 ShareRow(title: "Orbit X1 Pro", detail: "12 pcs", value: "$13,188", share: 0.75)
 ```
+
+## Mac admin panel
+
+Glass and outlined cards for a wide window. Point at a day of `SalesLineCard` or a part of `ShareDonutCard` to see its value.
+
+```swift
+MetricTile(title: "Revenue", systemImage: "chart.line.uptrend.xyaxis", value: 112_400, format: { $0.money() }, tint: .green)
+
+SalesLineCard(title: "Daily revenue", days: days, calendar: storeCalendar, axisValue: { Double($0) / 100 }, formatDay: { $0.formatted(date: .abbreviated, time: .omitted) }) {
+    $0.money()
+}
+
+ShareDonutCard(title: "Orders by status", totalTitle: "Total", items: [
+    DonutShare(title: "New", count: 2, tint: .purple),
+    DonutShare(title: "Completed", count: 5, tint: .green)
+])
+
+OrderMiniRow(title: "Alex Morgan", detail: "RA-7K2M9Q · Dec 23", amount: "$129", status: "New", tint: .purple)
+```
+
+`ProductCatalogCard`, `PromotionCard` and `OrderCalendarCard` are labels: wrap them in a `Button` with `.buttonStyle(.pressable)`. `SectionCatalogCard` opens on its own, because the chips under its picture have their own actions.
+
+A table is built from lines that share the same `widths`:
+
+```swift
+AdminTableRows(rows: customers) { customer in
+    AdminTableRowButton(selected: selection == customer.id) {
+        selection = customer.id
+    } onOpen: {
+        open(customer)
+    } content: {
+        AdminTableColumns(widths: [0.6, 0.4], height: 44) { column in
+            Text(column == 0 ? customer.name : customer.city)
+        }
+    }
+}
+```
+
+An editor sheet has a preview with a summary on the side, a form and glass buttons. `EditorPage` is the same form as a page of the window.
+
+```swift
+EditorLayout(title: "Edit promo", error: model.error, saveTitle: "Save", cancelTitle: "Cancel", canSave: model.hasChanges, onSave: model.save) {
+    CoverPreview()
+} sidebar: {
+    EditorSidebarSection(title: "Details") { EditorSummaryRow(title: "Code", value: "WEEKEND20") }
+} content: {
+    EditorSection(title: "General") {
+        TextFieldRow(title: "Title", text: $title)
+        NumberField(title: "Discount", text: $discount, unit: "%")
+    }
+}
+```
+
+`CardDetailPages` fades a catalog into the opened card and moves the `hero` view between them.
+
+```swift
+@State private var navigation = CardDetailNavigation<Product>()
+
+CardDetailPages(navigation: navigation) { product, showsDetail in
+    MovingPhoto(target: showsDetail ? .detail : .card(product.id), namespace: photos)
+} catalog: {
+    ProductsPage(onOpen: { navigation.open($0) })
+} detail: { product in
+    ProductPage(product: product, onClose: { navigation.close() })
+}
+```
+
+| Component | Works on |
+| --- | --- |
+| `OrderCalendarCard`, `TintedOrderSurface`, `EditorLayout` and the other `Editor…` parts, `TextFieldRow`, `NumberField` | Mac |
+| Everything else in this section | iPhone and Mac |
 
 ## Reviews and details
 
