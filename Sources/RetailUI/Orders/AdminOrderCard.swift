@@ -37,7 +37,7 @@ public struct AdminOrderCard: View {
     ///
     /// - Parameters:
     ///   - customer: The customer's name.
-    ///   - product: The first product's name.
+    ///   - product: The first product's name. A long one takes two smaller lines.
     ///   - number: The order's number next to the progress, or `nil` to leave it out.
     ///   - detail: The third line, such as the way of delivery.
     ///   - amount: The order's total.
@@ -72,7 +72,7 @@ public struct AdminOrderCard: View {
             CutoutImage(artwork: artwork)
                 .frame(width: 68, height: 88)
 
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(customer)
                         .font(.headline)
@@ -83,14 +83,20 @@ public struct AdminOrderCard: View {
                         .layoutPriority(1)
                 }
                 HStack(spacing: 8) {
-                    Text(product)
-                        .font(.subheadline)
+                    ViewThatFits(in: .horizontal) {
+                        Text(product)
+                            .font(.subheadline)
+                        Text(product)
+                            .font(.footnote)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.8)
+                    }
                     if otherItemsCount > 0 {
                         OrderItemCircles(artworks: otherArtworks, itemsCount: otherItemsCount, side: 26)
                             .fixedSize()
                     }
                 }
-                .frame(height: 24)
+                .frame(minHeight: 24)
                 Text(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -117,6 +123,7 @@ public struct AdminOrderCard: View {
                 }
                 .padding(.trailing, Self.actionWidth)
                 .frame(height: 32)
+                .padding(.top, -10)
             }
             .lineLimit(1)
         }

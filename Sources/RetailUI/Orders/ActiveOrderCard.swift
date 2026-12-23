@@ -70,14 +70,12 @@ public struct ActiveOrderCard: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            phrase(Text(mapChip).baselineOffset(-5))
-                .font(.system(size: 30, weight: .bold))
-                .tracking(-0.9)
-                .foregroundStyle(Color(white: 0.58))
-                .lineLimit(3)
-                .minimumScaleFactor(0.6)
-                .textRenderer(RevealTextRenderer(progress: isShown ? 1 : 0))
-                .animation(.smooth(duration: 1.1), value: isRevealed)
+            ViewThatFits(in: .vertical) {
+                phraseText(size: 30)
+                phraseText(size: 24)
+                    .lineLimit(4)
+                    .minimumScaleFactor(0.7)
+            }
 
             Text(amount)
                 .font(.subheadline.weight(.semibold))
@@ -123,6 +121,15 @@ public struct ActiveOrderCard: View {
     }
 
     private var isShown: Bool { isRevealed || reduceMotion }
+
+    private func phraseText(size: CGFloat) -> some View {
+        phrase(Text(mapChip).baselineOffset(-5))
+            .font(.system(size: size, weight: .bold))
+            .tracking(-size * 0.03)
+            .foregroundStyle(Color(white: 0.58))
+            .textRenderer(RevealTextRenderer(progress: isShown ? 1 : 0))
+            .animation(.smooth(duration: 1.1), value: isRevealed)
+    }
 
     nonisolated private static func parallax(_ proxy: GeometryProxy) -> CGFloat {
         guard let width = proxy.bounds(of: .scrollView(axis: .horizontal))?.width, width > 0 else { return 0 }

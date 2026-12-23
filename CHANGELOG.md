@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Long product names stay readable: `ActiveOrderCard` drops to a smaller type size and up to four lines, `OrderCard` shows up to four lines, `AdminOrderCard` wraps to a second line at the same card height.
+
 ## 0.6.0
 
 - `StarPicker` hops through the chosen stars on a tap, lifts them under a sliding finger and throws sparks at the highest rating. New `size` and `isSent`, which gathers the stars into one big star with a check mark.

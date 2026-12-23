@@ -49,7 +49,7 @@ public struct OrderCard: View {
                 .font(.system(size: 20, weight: .bold))
                 .tracking(-0.5)
                 .foregroundStyle(Color(white: 0.58))
-                .lineLimit(3)
+                .lineLimit(4)
                 .minimumScaleFactor(0.7)
                 .textRenderer(RevealTextRenderer(progress: isShown ? 1 : 0))
                 .animation(.smooth(duration: 0.8), value: isRevealed)
