@@ -123,7 +123,7 @@ private struct ShakeEffect: ViewModifier {
         content
             .keyframeAnimator(initialValue: CGFloat.zero, trigger: trigger) { [isShaking = isEnabled && !reduceMotion] view, offset in
                 view.offset(x: isShaking ? offset : 0)
-            } keyframes: { _ in
+            } keyframes: { @Sendable _ in
                 KeyframeTrack {
                     CubicKeyframe(-9, duration: 0.07)
                     CubicKeyframe(8, duration: 0.09)

@@ -57,7 +57,7 @@ public struct PackingBag: View {
         .keyframeAnimator(initialValue: Squash(), trigger: bumps) { content, squash in
             content
                 .scaleEffect(x: squash.x, y: squash.y, anchor: .bottom)
-        } keyframes: { _ in
+        } keyframes: { @Sendable _ in
             KeyframeTrack(\.x) {
                 CubicKeyframe(1.04, duration: 0.09)
                 SpringKeyframe(1, duration: 0.5, spring: .bouncy(duration: 0.35, extraBounce: 0.2))

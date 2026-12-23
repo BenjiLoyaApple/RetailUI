@@ -177,7 +177,7 @@ private struct StarHop: ViewModifier {
                 .scaleEffect(hop.scale)
                 .rotationEffect(.degrees(hop.angle), anchor: UnitPoint(x: 0.5, y: 0.54))
                 .offset(y: hop.offset)
-        } keyframes: { _ in
+        } keyframes: { @Sendable [height] _ in
             KeyframeTrack(\.offset) {
                 CubicKeyframe(-height, duration: 0.2)
                 SpringKeyframe(0, duration: 0.4, spring: .bouncy)

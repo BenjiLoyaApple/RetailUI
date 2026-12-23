@@ -57,7 +57,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.6.1")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.6.2")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])

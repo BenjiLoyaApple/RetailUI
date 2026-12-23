@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+- Fixes a crash in `OrderSteps` when SwiftUI evaluated its house animation off the main thread. `PackingBag`, `FieldTile` and `StarPicker` keyframes are safe off the main thread too.
+
 ## 0.6.1
 
 - Long product names stay readable: `ActiveOrderCard` drops to a smaller type size and up to four lines, `OrderCard` shows up to four lines, `AdminOrderCard` wraps to a second line at the same card height.

@@ -70,7 +70,7 @@ public struct OrderSteps: View {
             HomeGlyph(isFilled: true, size: isCurrent ? 15 : 12, color: color)
                 .keyframeAnimator(initialValue: 0.0, repeating: isCurrent && !reduceMotion) { glyph, angle in
                     glyph.rotationEffect(.degrees(angle))
-                } keyframes: { _ in
+                } keyframes: { @Sendable _ in
                     LinearKeyframe(0, duration: 3)
                     CubicKeyframe(-10, duration: 0.14)
                     CubicKeyframe(10, duration: 0.18)
