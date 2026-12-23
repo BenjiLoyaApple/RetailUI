@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- `StarPicker` hops through the chosen stars on a tap, lifts them under a sliding finger and throws sparks at the highest rating. New `size` and `isSent`, which gathers the stars into one big star with a check mark.
+
 ## 0.5.0
 
 - Mac admin panel: `MetricTile`, `SalesLineCard`, `ShareDonutCard`, `OrderMiniRow`, `ProductCatalogCard`, `SectionCatalogCard`, `PromotionCard`, `CardCarousel`, `OrderCalendarCard`, `TintedOrderSurface`, `RatingSummaryPanel`, `DetailRow`, `AddressRow`, `AdminTableColumns`, `AdminTableRows`, `AdminTableRowButton`, `AdminTableDivider`, `RefreshButton`, `InspectorToggleButton`.

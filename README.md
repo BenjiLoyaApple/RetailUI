@@ -57,7 +57,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.5.0")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.6.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])
@@ -633,7 +633,8 @@ CardDetailPages(navigation: navigation) { product, showsDetail in
 ```swift
 RatingDistribution(average: 4.7, starCounts: [0, 0, 0, 1, 2], caption: "3 reviews")    // from one star to five
 
-StarPicker(rating: $rating)
+StarPicker(rating: $rating)                    // tap for a wave, slide to lift the stars
+StarPicker(rating: $rating, isSent: isSaved)   // gathers them into one star with a check mark
 StarRating(rating: 4)
 ```
 
