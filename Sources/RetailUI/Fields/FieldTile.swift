@@ -92,7 +92,7 @@ public struct FieldTile<Content: View>: View {
         .modifier(FieldTileSurface(style: style, cornerRadius: cornerRadius))
         .overlay {
             RoundedRectangle(cornerRadius: cornerRadius)
-                .strokeBorder(Color.primary, lineWidth: 1.5)
+                .strokeBorder(Color.ink, lineWidth: 1.5)
                 .opacity(isFocused ? 1 : 0)
         }
         .modifier(ShakeEffect(trigger: failedAttempts, isEnabled: error != nil))

@@ -111,7 +111,7 @@ public struct FloatingTabBar<ID: Hashable>: View {
             .background {
                 if isSelected {
                     Capsule()
-                        .fill(Color.primary.opacity(0.11))
+                        .fill(Color.ink.opacity(0.11))
                         .padding(4)
                         .matchedGeometryEffect(id: "selection", in: highlight)
                 }

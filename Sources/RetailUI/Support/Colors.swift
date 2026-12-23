@@ -19,6 +19,9 @@ extension Color {
         dark: Color(red: 44 / 255, green: 44 / 255, blue: 46 / 255)
     )
 
+    /// `primary` as a plain color. Liquid Glass fades a fill in `Color.primary`.
+    static let ink = Color(light: .black, dark: .white)
+
     static let inverse = Color(light: .white, dark: .black)
 
     private init(light: Color, dark: Color) {

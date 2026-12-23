@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- The selected house and the highlight of `FloatingTabBar`, and the outline of `FieldTile`, no longer fade on Liquid Glass.
+
 ## 0.4.0
 
 - No dependencies: RetailUI no longer needs DesignKit. If your app uses DesignKit through RetailUI, add it to the app itself.

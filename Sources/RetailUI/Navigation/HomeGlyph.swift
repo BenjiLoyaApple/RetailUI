@@ -11,11 +11,11 @@ public struct HomeGlyph: View {
     /// - Parameters:
     ///   - isFilled: Fills the house. The change is animated inside `withAnimation`.
     ///   - size: The width and height.
-    ///   - color: The color.
-    public init(isFilled: Bool = false, size: CGFloat = 21, color: Color = .primary) {
+    ///   - color: The color. Black in light mode and white in dark mode by default.
+    public init(isFilled: Bool = false, size: CGFloat = 21, color: Color? = nil) {
         self.isFilled = isFilled
         self.size = size
-        self.color = color
+        self.color = color ?? .ink
     }
 
     public var body: some View {
