@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+- Products: `ProductCard`, `CategoryCard`, `PriceLabel`, `ProductGrid`.
+- Photos: `CutoutImage` and `ProductCutout`, which remove a light background.
+- Checkout and orders: `ReceiptItemRow`, `AddressTile`, `AddTile`, `PackingBag`, `PaperBag`, `ActiveOrderCard`, `OrderCard`, `OrderSteps`, `OrderItemCircles`.
+- Loyalty: `LoyaltyCard`, `VipBanner`, `LinearGradient.gold`.
+- Navigation: `FloatingTabBar` with `TabBarMotion`, `GlassSearchBar`, `HomeGlyph`, `RetryView`.
+- Forms: `InputTile`, `MoneyTile`, `DateTile`, `PhotoPickTile`.
+- Admin: `RevenueTile`, `SalesChartTile`, `AdminTile`, `AdminCompactTile`, `AdminOrderCard`, `StockBadge`.
+- Details: `StackedInfoRow`, `NoteTile`, `MapTileBackground`, `ActionPill`, `FavoriteButton`.
+- README with a picture of every component and animations.
+
 ## 0.1.0
 
 - Buttons: `LoadingBottomButton`, `BottomButton`, `ChoiceChip`, `QuantityStepper`, `ContactIcon`, `TileIcon`.

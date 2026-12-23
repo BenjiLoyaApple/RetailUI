@@ -14,6 +14,13 @@ extension Color {
         dark: Color(red: 44 / 255, green: 44 / 255, blue: 46 / 255)
     )
 
+    static let raised = Color(
+        light: .white,
+        dark: Color(red: 44 / 255, green: 44 / 255, blue: 46 / 255)
+    )
+
+    static let inverse = Color(light: .white, dark: .black)
+
     private init(light: Color, dark: Color) {
         #if canImport(UIKit)
         let lightColor = UIColor(light)
