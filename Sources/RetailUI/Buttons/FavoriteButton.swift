@@ -1,4 +1,3 @@
-import DesignKit
 import SwiftUI
 
 /// A round heart on material, for the corner of a product photo. The heart bounces when it changes.

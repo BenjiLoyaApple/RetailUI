@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- No dependencies: RetailUI no longer needs DesignKit. If your app uses DesignKit through RetailUI, add it to the app itself.
+- Added `Card`, `.card()`, `Badge`, `ChipPicker`, `.pressable`, `Toast`, `.skeleton()`, `AnimatedNumberText` and `GoldText`, which were part of DesignKit.
+- Checks run on Intel Macs.
+
 ## 0.3.0
 
 - `AdminOrderCard` shows the other products as round photos, has the order's number next to the progress and is taller.

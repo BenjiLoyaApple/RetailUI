@@ -1,4 +1,3 @@
-import DesignKit
 import SwiftUI
 
 /// A titled section of a feed. With an action the title gets a chevron and opens the full list.

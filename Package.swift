@@ -11,11 +11,8 @@ let package = Package(
     products: [
         .library(name: "RetailUI", targets: ["RetailUI"])
     ],
-    dependencies: [
-        .package(url: "https://github.com/BenjiLoyaApple/DesignKit", from: "0.4.2")
-    ],
     targets: [
-        .target(name: "RetailUI", dependencies: ["DesignKit"]),
+        .target(name: "RetailUI"),
         .testTarget(name: "RetailUITests", dependencies: ["RetailUI"])
     ]
 )

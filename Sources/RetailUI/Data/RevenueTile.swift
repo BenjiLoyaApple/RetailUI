@@ -1,4 +1,3 @@
-import DesignKit
 import SwiftUI
 
 /// A bar of a ``RevenueTile``.

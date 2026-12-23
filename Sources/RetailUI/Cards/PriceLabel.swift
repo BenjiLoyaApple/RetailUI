@@ -1,4 +1,3 @@
-import DesignKit
 import SwiftUI
 
 /// A price with the old one crossed out next to it. A discounted price is red.

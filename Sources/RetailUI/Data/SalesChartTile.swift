@@ -1,5 +1,4 @@
 import Charts
-import DesignKit
 import SwiftUI
 
 /// A day of a ``SalesChartTile``.

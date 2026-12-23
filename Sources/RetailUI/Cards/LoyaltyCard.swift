@@ -1,4 +1,3 @@
-import DesignKit
 import SwiftUI
 
 /// A black membership card with a gold balance and progress to the next level.

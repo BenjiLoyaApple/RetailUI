@@ -5,7 +5,7 @@
 ![iOS 26 · macOS 26](https://img.shields.io/badge/iOS_26_·_macOS_26-lightgrey?logo=apple)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-SwiftUI components for a store app, from the catalog to the packed order. More than fifty parts that look like one design: product and category cards, photos cut out of their white background, a receipt, a checkout button that turns into a spinner, orders on a map, a loyalty card that catches the light, and the tiles of an admin panel.
+SwiftUI components for a store app, from the catalog to the packed order. More than sixty parts that look like one design: product and category cards, photos cut out of their white background, a receipt, a checkout button that turns into a spinner, orders on a map, a loyalty card that catches the light, and the tiles of an admin panel.
 
 <p align="center">
   <picture>
@@ -35,10 +35,12 @@ SwiftUI components for a store app, from the catalog to the packed order. More t
 | [Navigation and sections](#navigation-and-sections) | `FloatingTabBar` `GlassSearchBar` `TitleTabStrip` `SectionStack` `SectionHeader` `RetryView` |
 | [Admin panel](#admin-panel) | `RevenueTile` `SalesChartTile` `AdminTile` `AdminOrderCard` `PersonCard` `StatTile` `ShareRow` `StockBadge` |
 | [Reviews and details](#reviews-and-details) | `RatingDistribution` `StarRating` `StarPicker` `StackedInfoRow` `NoteTile` |
+| [Cards, badges and pickers](#cards-badges-and-pickers) | `Card` `.card()` `Badge` `ChipPicker` `.pressable` |
+| [Messages and loading](#messages-and-loading) | `Toast` `.skeleton()` |
 | [Surfaces](#surfaces) | `.photoTile()` `.glassTile()` `SheenSurface` `GlowBackground` `MapTileBackground` |
-| [Motion and text](#motion-and-text) | `RevealTextRenderer` `.fog()` `.phraseStyle()` `ParticleBurst` `TiltReader` |
+| [Motion and text](#motion-and-text) | `AnimatedNumberText` `GoldText` `RevealTextRenderer` `.fog()` `.phraseStyle()` `ParticleBurst` `TiltReader` |
 
-RetailUI builds on [DesignKit](https://github.com/BenjiLoyaApple/DesignKit), which has the general parts: capsule buttons, badges, skeletons, toasts and rolling numbers. It is installed with RetailUI.
+RetailUI has no dependencies.
 
 ## Installation
 
@@ -54,7 +56,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.3.0")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.4.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])
@@ -87,7 +89,7 @@ ScrollView {
                 AsyncImage(url: product.photoURL) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
             }
         }
-        .buttonStyle(.pressable)        // from DesignKit
+        .buttonStyle(.pressable)        // shrinks under the finger
     }
 }
 ```
@@ -578,6 +580,84 @@ StackedInfoRow(systemName: "text.alignleft", label: "Description", value: text, 
 NoteTile(title: "Comment", text: "Call 10 minutes before")
 ```
 
+## Cards, badges and pickers
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Assets/basics-dark.png">
+    <img src="Assets/basics.png" width="402" alt="ChipPicker, Badge and Card">
+  </picture>
+</p>
+
+General parts that also fit a Mac window. Sizes follow `.controlSize`, colors follow `.tint`.
+
+```swift
+Card("Contacts") {                                                      // Liquid Glass
+    Text("hello@example.com")
+}
+
+Card(.outlined) {                                                       // background with a thin border
+    Text("$42,000").font(.title2.bold())
+} header: {
+    Text("Revenue")
+    Spacer()
+    Text("+12%")
+}
+
+photo
+    .card(cornerRadius: 20)                                             // the surface alone, without padding
+
+Badge("Available", systemImage: "checkmark")
+    .tint(.green)
+
+ChipPicker(Department.allCases, selection: $department) { department in
+    Text(department.title)
+}
+
+Button { open(product) } label: { ProductPhoto(product: product) }
+    .buttonStyle(.pressable)                                            // shrinks on press, grows a little under the pointer
+```
+
+| Component | Options |
+| --- | --- |
+| `Card` | `.glass` or `.outlined`, `cornerRadius: 16`, `padding: 16`, `spacing: 12` |
+| `Badge` | `.tinted` or `.neutral`, `systemImage`, small, regular and large `.controlSize`, your own `.font` |
+| `ChipPicker` | `.glass` or `.plain`, any `Hashable` options, small and regular `.controlSize`. Scrolls to the selected chip. |
+
+## Messages and loading
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Assets/feedback-dark.png">
+    <img src="Assets/feedback.png" width="402" alt="Toast, skeleton, gold text and animated number">
+  </picture>
+</p>
+
+Add the toast host once, then show messages from anywhere on the main actor. On iOS they stay above sheets and full-screen covers.
+
+```swift
+WindowGroup {
+    ContentView()
+        .toastHost()
+}
+
+Toast.shared.present("Saved", systemImage: "checkmark.circle.fill", tint: .green)
+
+Toast.shared.present("Added to cart", systemImage: "checkmark.circle.fill", tint: .green, edge: .top,
+                     action: ToastAction(title: "Go to cart") { openCart() })      // the whole toast is the button
+
+OrderRow(order: order ?? .placeholder)
+    .skeleton(isRedacted: order == nil)                                 // gray shapes with a light sweep
+```
+
+| `present` | Default | What it does |
+| --- | --- | --- |
+| `systemImage`, `tint` | `nil`, `.primary` | The symbol before the message and its color |
+| `edge` | `.bottom` | Where the toast appears |
+| `duration` | 1.5 s | How long it stays |
+| `isDismissible` | `false` | Lets people swipe it toward its edge |
+| `action` | `nil` | Runs on a tap, then the toast hides |
+
 ## Surfaces
 
 <p align="center">
@@ -623,6 +703,11 @@ Text("New York")
 </p>
 
 ```swift
+AnimatedNumberText(value: total) { $0.formatted(.currency(code: "USD")) }   // counts up, then rolls to new values
+
+GoldText("RetailApp")                                                  // animated gold foil
+    .font(.system(size: 36, weight: .bold, design: .serif))
+
 Text("Your order is on its way")
     .textRenderer(RevealTextRenderer(progress: isShown ? 1 : 0))        // letter by letter
     .animation(.smooth(duration: 1), value: isShown)

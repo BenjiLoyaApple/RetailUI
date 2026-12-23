@@ -1,4 +1,3 @@
-import DesignKit
 import SwiftUI
 
 /// A tile for a person in a list: avatar, name, badge, details and a value.
