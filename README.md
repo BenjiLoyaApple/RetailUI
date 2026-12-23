@@ -54,7 +54,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.2.0")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.3.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])
@@ -510,10 +510,13 @@ StatTile(title: "Spent", value: "$14,280")
 AdminOrderCard(
     customer: "Alex Morgan",
     product: "Orbit X1 Pro",
-    detail: "Dec 23, 10:49 AM · Delivery",
-    amount: "$1,099",
+    number: "RA-7K2M9Q",
+    detail: "Delivery",
+    amount: "$1,124",
     progress: .step(0),                 // or .finished("Canceled", tint: .red)
-    artwork: .url(photoURL)
+    artwork: .url(phonePhoto),
+    otherArtworks: [.url(teePhoto)],    // round photos after the name
+    otherItemsCount: 1
 )
 .overlay(alignment: .bottomTrailing) {
     Button { confirm() } label: { ActionPill(title: "Confirm", isLoading: isSaving) }

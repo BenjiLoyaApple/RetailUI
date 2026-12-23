@@ -4,19 +4,20 @@ import SwiftUI
 public struct OrderItemCircles: View {
     private let artworks: [ProductArtwork?]
     private let itemsCount: Int
+    private let side: CGFloat
     private let isShown: Bool
-
-    private let side: CGFloat = 41
 
     /// Creates circles.
     ///
     /// - Parameters:
     ///   - artworks: The products' pictures.
     ///   - itemsCount: How many items there are. It can be larger than the number of pictures.
+    ///   - side: A circle's size.
     ///   - isShown: Change it from `false` to `true` to pop the circles in one after another.
-    public init(artworks: [ProductArtwork?], itemsCount: Int, isShown: Bool = true) {
+    public init(artworks: [ProductArtwork?], itemsCount: Int, side: CGFloat = 41, isShown: Bool = true) {
         self.artworks = artworks
         self.itemsCount = itemsCount
+        self.side = side
         self.isShown = isShown
     }
 
@@ -24,17 +25,17 @@ public struct OrderItemCircles: View {
         let shown = Self.shown(artworks, itemsCount: itemsCount)
         let hiddenCount = itemsCount - shown.count
 
-        HStack(spacing: -6) {
+        HStack(spacing: -side * 0.15) {
             ForEach(Array(shown.enumerated()), id: \.offset) { index, artwork in
                 circle(index) {
-                    CutoutImage(artwork: artwork, symbolSize: 17)
-                        .padding(7)
+                    CutoutImage(artwork: artwork, symbolSize: side * 0.42)
+                        .padding(side * 0.17)
                 }
             }
             if hiddenCount > 0 {
                 circle(shown.count) {
                     Text(verbatim: "+\(hiddenCount)")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: max(side * 0.34, 11), weight: .semibold))
                         .foregroundStyle(.primary)
                 }
             }
@@ -61,6 +62,7 @@ public struct OrderItemCircles: View {
     VStack(alignment: .leading, spacing: 20) {
         OrderItemCircles(artworks: [.symbol("tshirt")], itemsCount: 1)
         OrderItemCircles(artworks: [.symbol("tshirt"), .symbol("bolt"), nil], itemsCount: 6)
+        OrderItemCircles(artworks: [.symbol("tshirt")], itemsCount: 2, side: 26)
     }
     .padding(40)
     .background(Color.photoTile)

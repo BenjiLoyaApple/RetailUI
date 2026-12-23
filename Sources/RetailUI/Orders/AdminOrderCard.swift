@@ -5,7 +5,7 @@ import SwiftUI
 /// The bottom trailing corner is free for a button, such as ``ActionPill``.
 ///
 /// ```swift
-/// AdminOrderCard(customer: "Alex Morgan", product: "iPhone 18 Pro", detail: "Dec 23, 10:49 AM · Delivery",
+/// AdminOrderCard(customer: "Alex Morgan", product: "iPhone 18 Pro", detail: "Delivery",
 ///                amount: "$1,099", progress: .step(0), artwork: .url(photoURL))
 ///     .overlay(alignment: .bottomTrailing) { confirmButton.padding(14) }
 /// ```
@@ -19,7 +19,9 @@ public struct AdminOrderCard: View {
     }
 
     /// The card's height.
-    public static let height: CGFloat = 122
+    public static let height: CGFloat = 138
+
+    private static let actionWidth: CGFloat = 120
 
     private let customer: String
     private let product: String
@@ -28,17 +30,21 @@ public struct AdminOrderCard: View {
     private let amount: String
     private let progress: Progress
     private let artwork: ProductArtwork?
+    private let otherArtworks: [ProductArtwork?]
+    private let otherItemsCount: Int
 
     /// Creates a card.
     ///
     /// - Parameters:
     ///   - customer: The customer's name.
-    ///   - product: What is in the order.
-    ///   - number: The order's number, or `nil` to leave it out.
-    ///   - detail: The third line, such as the date and the way of delivery.
+    ///   - product: The first product's name.
+    ///   - number: The order's number next to the progress, or `nil` to leave it out.
+    ///   - detail: The third line, such as the way of delivery.
     ///   - amount: The order's total.
     ///   - progress: The current step or the result.
     ///   - artwork: The first product's picture.
+    ///   - otherArtworks: The other products' pictures, shown in ``OrderItemCircles`` after the name.
+    ///   - otherItemsCount: How many items there are besides the first one.
     public init(
         customer: String,
         product: String,
@@ -46,7 +52,9 @@ public struct AdminOrderCard: View {
         detail: String,
         amount: String,
         progress: Progress,
-        artwork: ProductArtwork?
+        artwork: ProductArtwork?,
+        otherArtworks: [ProductArtwork?] = [],
+        otherItemsCount: Int = 0
     ) {
         self.customer = customer
         self.product = product
@@ -55,14 +63,16 @@ public struct AdminOrderCard: View {
         self.amount = amount
         self.progress = progress
         self.artwork = artwork
+        self.otherArtworks = otherArtworks
+        self.otherItemsCount = otherItemsCount
     }
 
     public var body: some View {
         HStack(spacing: 14) {
             CutoutImage(artwork: artwork)
-                .frame(width: 66, height: 78)
+                .frame(width: 68, height: 88)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(customer)
                         .font(.headline)
@@ -72,17 +82,15 @@ public struct AdminOrderCard: View {
                         .monospacedDigit()
                         .layoutPriority(1)
                 }
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(spacing: 8) {
                     Text(product)
                         .font(.subheadline)
-                    Spacer(minLength: 0)
-                    if let number {
-                        Text(number)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .layoutPriority(1)
+                    if otherItemsCount > 0 {
+                        OrderItemCircles(artworks: otherArtworks, itemsCount: otherItemsCount, side: 26)
+                            .fixedSize()
                     }
                 }
+                .frame(height: 24)
                 Text(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -90,17 +98,24 @@ public struct AdminOrderCard: View {
 
                 Spacer(minLength: 0)
 
-                Group {
+                HStack(spacing: 8) {
                     switch progress {
                     case .step(let step):
                         StepProgressBar(step: step)
-                            .frame(width: 88)
+                            .frame(maxWidth: 60)
                     case .finished(let title, let tint):
                         Text(title)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(tint)
                     }
+                    if let number {
+                        Text(number)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .layoutPriority(1)
+                    }
                 }
+                .padding(.trailing, Self.actionWidth)
                 .frame(height: 32)
             }
             .lineLimit(1)
@@ -116,7 +131,7 @@ public struct AdminOrderCard: View {
         AdminOrderCard(
             customer: "Alex Morgan",
             product: "iPhone 18 Pro",
-            detail: "Dec 23, 10:49 AM · Delivery",
+            detail: "Delivery",
             amount: "$1,099",
             progress: .step(0),
             artwork: .symbol("iphone.gen3")
@@ -127,12 +142,14 @@ public struct AdminOrderCard: View {
         }
         AdminOrderCard(
             customer: "Mia Chen",
-            product: "Classic Tee and 2 more",
+            product: "Classic Tee",
             number: "RA-3F8T1C",
-            detail: "Dec 20, 6:12 PM · Pickup",
+            detail: "Pickup",
             amount: "$75",
             progress: .finished("Canceled", tint: .red),
-            artwork: .symbol("tshirt")
+            artwork: .symbol("tshirt"),
+            otherArtworks: [.symbol("bolt")],
+            otherItemsCount: 2
         )
     }
     .padding()

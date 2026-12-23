@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- `AdminOrderCard` shows the other products as round photos, has the order's number next to the progress and is taller.
+- `OrderItemCircles` takes a `side`.
+
 ## 0.2.1
 
 - `RevenueBar` and `SalesDay` let you read their values.
