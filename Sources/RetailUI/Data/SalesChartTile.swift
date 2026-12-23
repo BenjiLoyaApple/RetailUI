@@ -6,7 +6,8 @@ import SwiftUI
 public struct SalesDay: Identifiable, Hashable, Sendable {
     /// The start of the day.
     public let date: Date
-    let amount: Int
+    /// The day's sales, in the units your `format` closure takes.
+    public let amount: Int
 
     /// The day's date.
     public var id: Date { date }

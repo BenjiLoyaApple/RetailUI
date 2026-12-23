@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- `RevenueBar` and `SalesDay` let you read their values.
+
 ## 0.2.0
 
 - Products: `ProductCard`, `CategoryCard`, `PriceLabel`, `ProductGrid`.

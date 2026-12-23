@@ -5,8 +5,10 @@ import SwiftUI
 public struct RevenueBar: Identifiable, Hashable, Sendable {
     /// The bar's place, from leading to trailing.
     public let id: Int
-    let label: String
-    let share: Double
+    /// The text under the bar.
+    public let label: String
+    /// The bar's height, from 0 to 1.
+    public let share: Double
 
     /// Creates a bar.
     ///
