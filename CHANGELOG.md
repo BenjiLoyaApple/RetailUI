@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3
+
+- Finished steps and lines of `OrderSteps` stay solid on Liquid Glass, as in `ActiveOrderCard`, instead of fading to gray.
+
 ## 0.6.2
 
 - Fixes a crash in `OrderSteps` when SwiftUI evaluated its house animation off the main thread. `PackingBag`, `FieldTile` and `StarPicker` keyframes are safe off the main thread too.

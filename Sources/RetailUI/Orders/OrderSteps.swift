@@ -36,10 +36,10 @@ public struct OrderSteps: View {
             ForEach(Array(symbols.enumerated()), id: \.offset) { index, symbol in
                 if index > 0 {
                     Capsule()
-                        .fill(Color.primary.opacity(0.14))
+                        .fill(Color.ink.opacity(0.14))
                         .overlay {
                             Capsule()
-                                .fill(Color.primary)
+                                .fill(Color.ink)
                                 .scaleEffect(x: isShown && index <= step ? 1 : 0, anchor: .leading)
                                 .animation(.smooth(duration: 0.35).delay(delay(index) - 0.2), value: isShown)
                         }
@@ -54,7 +54,7 @@ public struct OrderSteps: View {
     private func circle(_ symbol: String, isDone: Bool, isCurrent: Bool) -> some View {
         icon(symbol, color: isCurrent ? .white : isDone ? .inverse : Color(white: 0.65), isCurrent: isCurrent)
             .frame(width: isCurrent ? 38 : 30, height: isCurrent ? 38 : 30)
-            .background(isCurrent ? tint : isDone ? Color.primary : Color.raised, in: .circle)
+            .background(isCurrent ? tint : isDone ? Color.ink : Color.raised, in: .circle)
             .background {
                 if isCurrent {
                     Circle()
