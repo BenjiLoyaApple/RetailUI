@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5
+
+- `FloatingTabBar` takes an `axis`: a vertical bar stands on the side of the screen, below the time on iPhone Duo.
+
 ## 0.6.4
 
 - `MapTileBackground`, and `AddressTile` and `CityTile` with it, draws a map as wide as the tile, so wide tiles on iPhone Duo have no empty edges.

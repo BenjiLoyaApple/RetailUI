@@ -7,20 +7,40 @@ struct TabBarTests {
     @Test(arguments: [288.0, 343.0, 380.0])
     func touchFindsTab(width: Double) {
         // Given
-        let layout = TabBarLayout(width: width, count: 5)
+        let layout = TabBarLayout(length: width, count: 5, axis: .horizontal)
 
         // When
-        let centers = (0..<5).map { (CGFloat($0) + 0.5) * layout.slot }
+        let centers = (0..<5).map { CGPoint(x: (CGFloat($0) + 0.5) * layout.slot, y: 20) }
         let forward = centers.map { layout.index(at: $0, direction: .leftToRight) }
         let reverse = centers.map { layout.index(at: $0, direction: .rightToLeft) }
 
         // Then
         #expect(layout.slot >= 44)
-        #expect(layout.height >= 44)
+        #expect(layout.thickness >= 44)
         #expect(forward == [0, 1, 2, 3, 4])
         #expect(reverse == [4, 3, 2, 1, 0])
-        #expect(layout.index(at: -20, direction: .leftToRight) == 0)
-        #expect(layout.index(at: width + 20, direction: .leftToRight) == 4)
+        #expect(layout.index(at: CGPoint(x: -20, y: 20), direction: .leftToRight) == 0)
+        #expect(layout.index(at: CGPoint(x: width + 20, y: 20), direction: .leftToRight) == 4)
+    }
+
+    @Test
+    func touchFindsTabInVerticalBar() {
+        // Given
+        let layout = TabBarLayout(length: 260, count: 5, axis: .vertical)
+
+        // When
+        let centers = (0..<5).map { CGPoint(x: 25, y: (CGFloat($0) + 0.5) * layout.slot) }
+        let forward = centers.map { layout.index(at: $0, direction: .leftToRight) }
+        let reverse = centers.map { layout.index(at: $0, direction: .rightToLeft) }
+
+        // Then
+        #expect(layout.size == CGSize(width: 50, height: 260))
+        #expect(layout.slotSize == CGSize(width: 50, height: 52))
+        #expect(forward == [0, 1, 2, 3, 4])
+        #expect(reverse == [0, 1, 2, 3, 4])
+        #expect(layout.isAlongBar(CGSize(width: 4, height: 30)))
+        #expect(!layout.isAlongBar(CGSize(width: 30, height: 4)))
+        #expect(!layout.isNearBar(CGSize(width: 60, height: 90)))
     }
 
     @Test

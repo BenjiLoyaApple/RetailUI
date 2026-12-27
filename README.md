@@ -57,7 +57,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.6.4")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.6.5")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])
@@ -435,6 +435,8 @@ VipBanner(title: "VIP Member", detail: "Lifetime earned: $6,200")
 </p>
 
 `FloatingTabBar` is a glass capsule over the content. The user taps a tab or slides a finger along the bar, and it gets smaller while a page scrolls down.
+
+On iPhone Duo pass `axis: .vertical` when the screen has a side safe area, and place the bar below the time.
 
 ```swift
 @State private var tab = Tab.home

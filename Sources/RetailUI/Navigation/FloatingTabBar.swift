@@ -43,50 +43,68 @@ public struct TabBarItem<ID: Hashable>: Identifiable {
 ///     FloatingTabBar(items: tabs, selection: $tab, motion: motion)
 /// }
 /// ```
+///
+/// On iPhone Duo the system moves the time and the toolbar to the side of the screen. Pass a `vertical` axis there
+/// and place the bar below them. A vertical bar keeps its size while scrolling.
 public struct FloatingTabBar<ID: Hashable>: View {
     private let items: [TabBarItem<ID>]
     @Binding private var selection: ID
     private let motion: TabBarMotion
+    private let axis: Axis
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var direction
     @Namespace private var highlight
     @GestureState private var previewID: ID?
 
-    /// Creates a bar. It is at most 380 points wide.
+    /// Creates a bar. A horizontal one is at most 380 points wide, a vertical one is 50 points wide.
     ///
     /// - Parameters:
     ///   - items: The tabs, from leading to trailing.
     ///   - selection: The selected tab.
     ///   - motion: Shrinks the bar while scrolling.
-    public init(items: [TabBarItem<ID>], selection: Binding<ID>, motion: TabBarMotion) {
+    ///   - axis: The direction of the tabs.
+    public init(items: [TabBarItem<ID>], selection: Binding<ID>, motion: TabBarMotion, axis: Axis = .horizontal) {
         self.items = items
         _selection = selection
         self.motion = motion
+        self.axis = axis
     }
 
     public var body: some View {
+        switch axis {
+        case .horizontal: horizontalBar
+        case .vertical: bar(TabBarLayout(length: CGFloat(items.count) * 52, count: items.count, axis: .vertical))
+        }
+    }
+
+    private var horizontalBar: some View {
         GeometryReader { proxy in
-            let layout = TabBarLayout(width: proxy.size.width, count: items.count)
+            let layout = TabBarLayout(length: proxy.size.width, count: items.count, axis: .horizontal)
             let progress = reduceMotion ? 0 : motion.progress
 
-            HStack(spacing: 0) {
-                ForEach(items) { item in
-                    button(item, layout: layout)
-                }
-            }
-            .highPriorityGesture(scrub(layout))
-            .animation(reduceMotion ? nil : .snappy(duration: 0.26), value: previewID ?? selection)
-            .frame(width: layout.width, height: layout.height)
-            .clipShape(.capsule)
-            .glassEffect(.regular.interactive(), in: .capsule)
-            .scaleEffect(1 - 0.15 * progress, anchor: .bottom)
-            .animation(reduceMotion ? nil : .smooth(duration: 0.25), value: progress)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            bar(layout)
+                .scaleEffect(1 - 0.15 * progress, anchor: .bottom)
+                .animation(reduceMotion ? nil : .smooth(duration: 0.25), value: progress)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         }
         .frame(maxWidth: 380)
         .frame(height: 54)
         .padding(.horizontal, 16)
+    }
+
+    private func bar(_ layout: TabBarLayout) -> some View {
+        let stack = axis == .horizontal ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+        return stack {
+            ForEach(items) { item in
+                button(item, layout: layout)
+            }
+        }
+        .highPriorityGesture(scrub(layout))
+        .animation(reduceMotion ? nil : .snappy(duration: 0.26), value: previewID ?? selection)
+        .frame(width: layout.size.width, height: layout.size.height)
+        .clipShape(.capsule)
+        .glassEffect(.regular.interactive(), in: .capsule)
     }
 
     private func button(_ item: TabBarItem<ID>, layout: TabBarLayout) -> some View {
@@ -107,7 +125,7 @@ public struct FloatingTabBar<ID: Hashable>: View {
             }
             .labelStyle(.iconOnly)
             .foregroundStyle(.primary)
-            .frame(width: layout.slot, height: layout.height)
+            .frame(width: layout.slotSize.width, height: layout.slotSize.height)
             .background {
                 if isSelected {
                     Capsule()
@@ -149,13 +167,12 @@ public struct FloatingTabBar<ID: Hashable>: View {
     private func scrub(_ layout: TabBarLayout) -> some Gesture {
         DragGesture(minimumDistance: 8)
             .updating($previewID) { value, preview, _ in
-                guard abs(value.translation.width) > abs(value.translation.height) else { return }
-                preview = items[layout.index(at: value.location.x, direction: direction)].id
+                guard layout.isAlongBar(value.translation) else { return }
+                preview = items[layout.index(at: value.location, direction: direction)].id
             }
             .onEnded { value in
-                guard abs(value.translation.width) > abs(value.translation.height),
-                      abs(value.translation.height) < layout.height else { return }
-                select(items[layout.index(at: value.location.x, direction: direction)].id)
+                guard layout.isAlongBar(value.translation), layout.isNearBar(value.translation) else { return }
+                select(items[layout.index(at: value.location, direction: direction)].id)
             }
     }
 
@@ -166,21 +183,50 @@ public struct FloatingTabBar<ID: Hashable>: View {
 }
 
 struct TabBarLayout {
-    let width: CGFloat
+    let length: CGFloat
     let count: Int
-    let height: CGFloat = 54
-    var slot: CGFloat { width / CGFloat(max(count, 1)) }
+    let axis: Axis
 
-    func index(at x: CGFloat, direction: LayoutDirection) -> Int {
-        let position = direction == .rightToLeft ? width - x : x
-        let index = Int(max(0, min(width, position)) / max(slot, 1))
+    var thickness: CGFloat { axis == .horizontal ? 54 : 50 }
+    var slot: CGFloat { length / CGFloat(max(count, 1)) }
+    var size: CGSize { oriented(length) }
+    var slotSize: CGSize { oriented(slot) }
+
+    func index(at point: CGPoint, direction: LayoutDirection) -> Int {
+        let position = switch axis {
+        case .horizontal: direction == .rightToLeft ? length - point.x : point.x
+        case .vertical: point.y
+        }
+        let index = Int(max(0, min(length, position)) / max(slot, 1))
         return max(0, min(index, count - 1))
+    }
+
+    func isAlongBar(_ translation: CGSize) -> Bool {
+        let (along, across) = split(translation)
+        return along > across
+    }
+
+    func isNearBar(_ translation: CGSize) -> Bool {
+        split(translation).across < thickness
+    }
+
+    private func split(_ translation: CGSize) -> (along: CGFloat, across: CGFloat) {
+        axis == .horizontal
+            ? (abs(translation.width), abs(translation.height))
+            : (abs(translation.height), abs(translation.width))
+    }
+
+    private func oriented(_ length: CGFloat) -> CGSize {
+        axis == .horizontal ? CGSize(width: length, height: thickness) : CGSize(width: thickness, height: length)
     }
 }
 
 #Preview {
     @Previewable @State var tab = "home"
     @Previewable @State var motion = TabBarMotion()
+    @Previewable @State var axis = Axis.horizontal
+
+    Button("Turn") { axis = axis == .horizontal ? .vertical : .horizontal }
 
     FloatingTabBar(
         items: [
@@ -191,7 +237,8 @@ struct TabBarLayout {
             TabBarItem(id: "profile", title: "Profile", icon: .symbol("person"))
         ],
         selection: $tab,
-        motion: motion
+        motion: motion,
+        axis: axis
     )
     .padding()
 }
