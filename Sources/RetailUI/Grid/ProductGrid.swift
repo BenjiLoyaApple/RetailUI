@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Two columns of cards that can load the next page when the last card appears.
+/// Columns of cards that can load the next page when the last card appears.
 ///
 /// ```swift
 /// ScrollView {
@@ -11,26 +11,28 @@ import SwiftUI
 /// ```
 public struct ProductGrid<Item: Identifiable, Card: View>: View {
     private let items: [Item]
+    private let columns: [GridItem]
     private let margin: CGFloat
     private let onLastAppear: (() async -> Void)?
     private let card: (Item) -> Card
-
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     /// Creates a grid.
     ///
     /// - Parameters:
     ///   - items: The cards' data.
+    ///   - columns: The number of cards in a row. Two fit an iPhone, three an open iPhone Duo in portrait.
     ///   - margin: The space at the leading and trailing edges.
     ///   - onLastAppear: Runs when the last card appears. Pass `nil` when there are no more pages.
     ///   - card: Builds a card for an item.
     public init(
         items: [Item],
+        columns: Int = 2,
         margin: CGFloat = 15,
         onLastAppear: (() async -> Void)? = nil,
         @ViewBuilder card: @escaping (Item) -> Card
     ) {
         self.items = items
+        self.columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: columns)
         self.margin = margin
         self.onLastAppear = onLastAppear
         self.card = card

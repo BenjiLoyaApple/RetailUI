@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.6
+
+- `ProductGrid` takes the number of `columns`, so an open iPhone Duo can show three cards in a row.
+
 ## 0.6.5
 
 - `FloatingTabBar` takes an `axis`: a vertical bar stands on the side of the screen, below the time on iPhone Duo.
