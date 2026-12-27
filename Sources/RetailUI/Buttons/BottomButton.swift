@@ -12,6 +12,8 @@ import SwiftUI
 /// }
 /// ```
 public struct BottomButton: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     private let title: String
     private let isDisabled: Bool
     private let tint: Color
@@ -57,6 +59,7 @@ public struct BottomButton: View {
         .animation(.smooth(duration: 0.25), value: isDisabled)
         .animation(.smooth(duration: 0.25), value: title)
         .padding(.horizontal, 40)
+        .id(horizontalSizeClass)
     }
 }
 

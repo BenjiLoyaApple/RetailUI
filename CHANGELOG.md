@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4
+
+- `MapTileBackground`, and `AddressTile` and `CityTile` with it, draws a map as wide as the tile, so wide tiles on iPhone Duo have no empty edges.
+- `BottomButton` keeps its title when iPhone Duo is folded or unfolded.
+
 ## 0.6.3
 
 - Finished steps and lines of `OrderSteps` stay solid on Liquid Glass, as in `ActiveOrderCard`, instead of fading to gray.

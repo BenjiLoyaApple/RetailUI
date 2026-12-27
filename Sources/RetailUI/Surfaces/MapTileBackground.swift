@@ -22,9 +22,11 @@ public struct MapTileBackground<Marker: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var map: MapPicture?
     @State private var loads = 0
+    @State private var tileWidth: CGFloat = 0
 
     private let height: CGFloat = 280
     private var isDark: Bool { colorScheme == .dark }
+    private var pictureWidth: CGFloat { max(width, tileWidth.rounded(.up)) }
 
     /// Creates a background.
     ///
@@ -32,7 +34,7 @@ public struct MapTileBackground<Marker: View>: View {
     ///   - latitude: The latitude of the point in the middle.
     ///   - longitude: The longitude of the point in the middle.
     ///   - meters: How much of the ground is shown.
-    ///   - width: The picture's width. Pass at least the width of the tile.
+    ///   - width: The picture's smallest width. A wider tile gets a picture of its own width.
     ///   - fade: The color at the bottom, normally the tile's own. `.clear` turns the fade off.
     ///   - marker: A pin over the point.
     public init(
@@ -65,7 +67,7 @@ public struct MapTileBackground<Marker: View>: View {
                 }
                 marker
             }
-            .frame(width: width, height: height)
+            .frame(width: pictureWidth, height: height)
             .position(x: proxy.size.width / 2, y: proxy.size.height * 0.36)
 
             LinearGradient(
@@ -77,11 +79,12 @@ public struct MapTileBackground<Marker: View>: View {
                 endPoint: .bottom
             )
         }
-        .task(id: [latitude, longitude, isDark ? 1 : 0]) {
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { tileWidth = $0 }
+        .task(id: [latitude, longitude, pictureWidth, isDark ? 1 : 0]) {
             let picture = await MapSnapshot.picture(
                 latitude: latitude,
                 longitude: longitude,
-                size: CGSize(width: width, height: height),
+                size: CGSize(width: pictureWidth, height: height),
                 meters: meters,
                 isDark: isDark
             )

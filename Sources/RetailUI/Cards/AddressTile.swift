@@ -23,7 +23,7 @@ public struct AddressTile: View {
     ///   - latitude: The point's latitude.
     ///   - longitude: The point's longitude.
     ///   - pinSymbol: The SF Symbol in the pin. `nil` draws a house.
-    ///   - mapWidth: The map's width. Pass at least the width of the tile.
+    ///   - mapWidth: The map's width. A wider tile gets a picture of its own width.
     ///   - cornerRadius: The corner radius.
     public init(
         title: String,
