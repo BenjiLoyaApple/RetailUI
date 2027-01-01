@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- `ActiveOrderCard` shows two plain bars in place of its phrase while it's redacted, instead of a box for every letter.
+
 ## 0.7.0
 
 - `textSymbols` draws your own symbol in place of a character the system font doesn't have yet, such as a new currency sign. Every component that shows a text value follows it.

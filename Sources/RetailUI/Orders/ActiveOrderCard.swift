@@ -31,6 +31,7 @@ public struct ActiveOrderCard: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.redactionReasons) private var redactionReasons
     @State private var isRevealed = false
     @State private var mapChip = MapSnapshot.chipPlaceholder
 
@@ -70,11 +71,15 @@ public struct ActiveOrderCard: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ViewThatFits(in: .vertical) {
-                phraseText(size: 30)
-                phraseText(size: 24)
-                    .lineLimit(4)
-                    .minimumScaleFactor(0.7)
+            if redactionReasons.contains(.placeholder) {
+                phrasePlaceholder
+            } else {
+                ViewThatFits(in: .vertical) {
+                    phraseText(size: 30)
+                    phraseText(size: 24)
+                        .lineLimit(4)
+                        .minimumScaleFactor(0.7)
+                }
             }
 
             SymbolText(amount)
@@ -129,6 +134,21 @@ public struct ActiveOrderCard: View {
             .foregroundStyle(Color(white: 0.58))
             .textRenderer(RevealTextRenderer(progress: isShown ? 1 : 0))
             .animation(.smooth(duration: 1.1), value: isRevealed)
+    }
+
+    private var phrasePlaceholder: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            placeholderBar
+            placeholderBar
+                .padding(.trailing, 120)
+        }
+        .padding(.vertical, 7)
+    }
+
+    private var placeholderBar: some View {
+        RoundedRectangle(cornerRadius: 6)
+            .fill(Color(white: 0.58).opacity(0.3))
+            .frame(height: 21)
     }
 
     nonisolated private static func parallax(_ proxy: GeometryProxy) -> CGFloat {
