@@ -31,7 +31,7 @@ public struct ReceiptItemRow: View {
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
                 if !detail.isEmpty {
-                    Text(detail)
+                    SymbolText(detail)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -39,7 +39,7 @@ public struct ReceiptItemRow: View {
 
             Spacer(minLength: 8)
 
-            Text(amount)
+            SymbolText(amount)
                 .font(.subheadline.weight(.semibold))
         }
     }

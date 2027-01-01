@@ -61,7 +61,7 @@ public struct LoadingBottomButton: View {
 
     public var body: some View {
         Button(action: action) {
-            Text(title)
+            SymbolText(title)
                 .fontWeight(.medium)
                 .contentTransition(.numericText())
                 .fixedSize()

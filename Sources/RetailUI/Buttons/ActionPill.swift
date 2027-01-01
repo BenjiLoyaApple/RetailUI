@@ -23,7 +23,7 @@ public struct ActionPill: View {
     }
 
     public var body: some View {
-        Text(title)
+        SymbolText(title)
             .font(.footnote.weight(.semibold))
             .foregroundStyle(Color.canvas)
             .lineLimit(1)

@@ -34,7 +34,7 @@ public struct SwitchTile: View {
                 Text(title)
                     .font(.headline)
                 if let detail {
-                    Text(detail)
+                    SymbolText(detail)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

@@ -33,7 +33,7 @@ public struct AdminTile: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title)
                 .font(.headline)
-            Text(detail)
+            SymbolText(detail)
                 .font(.footnote.weight(isUrgent ? .semibold : .regular))
                 .foregroundStyle(isUrgent ? tint : .secondary)
                 .contentTransition(.numericText())
@@ -71,7 +71,7 @@ public struct AdminCompactTile: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-            Text(detail)
+            SymbolText(detail)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .contentTransition(.numericText())

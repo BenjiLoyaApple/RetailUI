@@ -73,10 +73,10 @@ public struct StackedInfoRow: View {
     @ViewBuilder
     private var valueText: some View {
         if let collapsedLineLimit {
-            Text(value)
+            SymbolText(value)
                 .modifier(ExpandableTextModifier(lineLimit: collapsedLineLimit, moreTitle: moreTitle))
         } else {
-            Text(value)
+            SymbolText(value)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

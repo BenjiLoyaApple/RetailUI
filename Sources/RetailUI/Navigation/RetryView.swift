@@ -31,7 +31,7 @@ public struct RetryView: View {
         ContentUnavailableView {
             Label(title, systemImage: "exclamationmark.triangle")
         } description: {
-            Text(message)
+            SymbolText(message)
         } actions: {
             if let actionTitle {
                 Button(actionTitle, action: action)

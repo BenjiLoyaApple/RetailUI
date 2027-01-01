@@ -20,7 +20,8 @@ public enum BadgeStyle: Sendable {
 ///     .controlSize(.small)
 /// ```
 public struct Badge: View {
-    private let title: Text
+    private let title: Text?
+    private let string: String
     private let systemImage: String?
     private let style: BadgeStyle
 
@@ -35,6 +36,7 @@ public struct Badge: View {
     ///   - style: How the badge is filled.
     public init(_ titleKey: LocalizedStringKey, systemImage: String? = nil, style: BadgeStyle = .tinted) {
         self.title = Text(titleKey)
+        self.string = ""
         self.systemImage = systemImage
         self.style = style
     }
@@ -47,7 +49,8 @@ public struct Badge: View {
     ///   - style: How the badge is filled.
     @_disfavoredOverload
     public init<S: StringProtocol>(_ title: S, systemImage: String? = nil, style: BadgeStyle = .tinted) {
-        self.title = Text(title)
+        self.title = nil
+        self.string = String(title)
         self.systemImage = systemImage
         self.style = style
     }
@@ -57,7 +60,11 @@ public struct Badge: View {
             if let systemImage {
                 Image(systemName: systemImage)
             }
-            title
+            if let title {
+                title
+            } else {
+                SymbolText(string)
+            }
         }
         .font(font ?? metrics.font)
         .lineLimit(1)

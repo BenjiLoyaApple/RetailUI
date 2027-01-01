@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- `textSymbols` draws your own symbol in place of a character the system font doesn't have yet, such as a new currency sign. Every component that shows a text value follows it.
+- `SymbolText` and `Text(_:symbols:)` do the same in your own views, and the sign shrinks together with the digits.
+
 ## 0.6.6
 
 - `ProductGrid` takes the number of `columns`, so an open iPhone Duo can show three cards in a row.

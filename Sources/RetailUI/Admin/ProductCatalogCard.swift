@@ -62,7 +62,7 @@ public struct ProductCatalogCard<Photo: View>: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                     Spacer(minLength: 4)
-                    Text(price)
+                    SymbolText(price)
                         .fontWeight(.semibold)
                         .monospacedDigit()
                 }

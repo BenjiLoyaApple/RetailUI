@@ -148,7 +148,7 @@ public struct OrderCalendarCard<Surface: View>: View {
     }
 
     private var total: some View {
-        Text(amount)
+        SymbolText(amount)
             .font(.headline)
             .monospacedDigit()
             .lineLimit(1)

@@ -152,7 +152,7 @@ public struct EditorSection<Content: View>: View {
             }
 
             if let footer {
-                Text(footer)
+                SymbolText(footer)
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -314,7 +314,7 @@ public struct NumberField: View {
                 .frame(width: 120)
 
             if let unit {
-                Text(unit)
+                SymbolText(unit)
                     .foregroundStyle(.secondary)
             }
         }
@@ -367,7 +367,7 @@ public struct EditorSummaryRow: View {
             Text(title)
                 .foregroundStyle(.secondary)
             Spacer(minLength: 8)
-            Text(value)
+            SymbolText(value)
                 .monospacedDigit()
                 .lineLimit(1)
         }

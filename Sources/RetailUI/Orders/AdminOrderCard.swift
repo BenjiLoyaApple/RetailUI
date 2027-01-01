@@ -77,7 +77,7 @@ public struct AdminOrderCard: View {
                     Text(customer)
                         .font(.headline)
                     Spacer(minLength: 0)
-                    Text(amount)
+                    SymbolText(amount)
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
                         .layoutPriority(1)
@@ -97,7 +97,7 @@ public struct AdminOrderCard: View {
                     }
                 }
                 .frame(minHeight: 24)
-                Text(detail)
+                SymbolText(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .minimumScaleFactor(0.85)

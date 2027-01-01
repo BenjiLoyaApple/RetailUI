@@ -51,7 +51,7 @@ public struct OrderMiniRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .lineLimit(1)
-                Text(detail)
+                SymbolText(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -67,7 +67,7 @@ public struct OrderMiniRow: View {
                 .help(messageHelp)
             }
 
-            Text(amount)
+            SymbolText(amount)
                 .font(.callout)
                 .monospacedDigit()
 

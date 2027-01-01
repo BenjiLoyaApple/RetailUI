@@ -188,7 +188,7 @@ public struct SalesLineCard: View {
             Text(formatDay(day.date))
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text(format(day.amount))
+            SymbolText(format(day.amount))
                 .font(.callout.weight(.semibold))
                 .monospacedDigit()
         }

@@ -80,7 +80,7 @@ public struct FieldTile<Content: View>: View {
             }
 
             if let error {
-                Text(error)
+                SymbolText(error)
                     .font(.footnote)
                     .foregroundStyle(.red)
                     .transition(.blurReplace)

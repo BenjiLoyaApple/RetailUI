@@ -88,7 +88,7 @@ public struct LoyaltyCard: View {
         if let footerSymbol {
             Label(footer, systemImage: footerSymbol)
         } else {
-            Text(footer)
+            SymbolText(footer)
         }
     }
 }

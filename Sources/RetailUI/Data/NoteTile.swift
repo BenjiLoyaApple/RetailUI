@@ -22,11 +22,11 @@ public struct NoteTile: View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: systemName)
                 .foregroundStyle(.secondary)
-            Text(text)
+            SymbolText(text)
                 .font(.footnote.weight(.medium))
                 .minimumScaleFactor(0.8)
             Spacer(minLength: 0)
-            Text(title)
+            SymbolText(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -55,7 +55,7 @@ public struct OrderCard: View {
                 .animation(.smooth(duration: 0.8), value: isRevealed)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(detail)
+                SymbolText(detail)
                     .font(.footnote.weight(.semibold))
                 Text(number)
                     .font(.caption.weight(.medium))

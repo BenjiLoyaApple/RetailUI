@@ -202,11 +202,11 @@ private struct ToastView: View {
                     .foregroundStyle(item.tint)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.title)
+                SymbolText(item.title)
                     .font(subtitle == nil ? .body : .subheadline.weight(.semibold))
                     .lineLimit(1)
                 if let subtitle {
-                    Text(subtitle)
+                    SymbolText(subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

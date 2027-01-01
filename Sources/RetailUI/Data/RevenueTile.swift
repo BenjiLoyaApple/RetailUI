@@ -70,7 +70,7 @@ public struct RevenueTile: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(title)
                     .font(.headline)
-                Text(detail)
+                SymbolText(detail)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)

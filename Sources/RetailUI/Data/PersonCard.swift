@@ -61,13 +61,13 @@ public struct PersonCard<Avatar: View>: View {
                             .layoutPriority(1)
                     }
                 }
-                Text(detail)
+                SymbolText(detail)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
             if let value {
-                Text(value)
+                SymbolText(value)
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
                     .layoutPriority(1)

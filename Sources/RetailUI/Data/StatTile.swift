@@ -27,7 +27,7 @@ public struct StatTile: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value)
+            SymbolText(value)
                 .font(.title3.bold())
                 .monospacedDigit()
                 .contentTransition(.numericText())

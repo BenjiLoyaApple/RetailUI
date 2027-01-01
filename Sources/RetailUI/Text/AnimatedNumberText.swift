@@ -41,6 +41,7 @@ public struct AnimatedNumberText: View {
     }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.textSymbols) private var textSymbols
     @Environment(\.redactionReasons) private var redactionReasons
     @State private var displayedValue: Int?
     @State private var isVisible = false
@@ -60,10 +61,10 @@ public struct AnimatedNumberText: View {
         let target = animationTarget
         let number = target == nil ? value : displayedValue ?? initialDisplayedValue
 
-        Text(format(number))
+        SymbolText(format(number))
             .contentTransition(canAnimate ? .numericText(value: Double(number)) : .identity)
             .monospacedDigit()
-            .accessibilityLabel(Text(format(value)))
+            .accessibilityLabel(Text(format(value), symbols: textSymbols))
             .onScrollVisibilityChange(threshold: 0.15) { visible in
                 if waitsForScrollVisibility {
                     isVisible = visible

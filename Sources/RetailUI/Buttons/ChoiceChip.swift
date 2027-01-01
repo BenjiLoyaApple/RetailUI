@@ -42,7 +42,7 @@ public struct ChoiceChip: View {
                 Image(systemName: systemImage)
                     .font(.footnote.weight(.semibold))
             }
-            Text(title)
+            SymbolText(title)
                 .lineLimit(1)
         }
         .font(.subheadline.weight(.medium))

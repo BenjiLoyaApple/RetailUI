@@ -71,7 +71,7 @@ public struct PriceLabel: View {
     @ViewBuilder
     private func label(_ price: Price, appearanceOffset: Int = 600) -> some View {
         switch price {
-        case .text(let text): Text(text)
+        case .text(let text): SymbolText(text)
         case .amount(let amount): AnimatedNumberText(value: amount, format: format, appearanceOffset: appearanceOffset)
         }
     }

@@ -69,11 +69,11 @@ public struct VipBanner: View {
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text(progress.value)
+                    SymbolText(progress.value)
                         .font(.system(size: 15, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 
-                    Text(progress.caption)
+                    SymbolText(progress.caption)
                         .font(.system(size: 10))
                         .foregroundStyle(.white.opacity(0.62))
                 }
@@ -82,7 +82,7 @@ public struct VipBanner: View {
             GoldBar(progress: progress.share, height: 8)
 
             HStack {
-                Text(detail)
+                SymbolText(detail)
                     .font(.system(size: 12))
 
                 Spacer()
@@ -106,7 +106,7 @@ public struct VipBanner: View {
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(.white)
 
-                Text(detail)
+                SymbolText(detail)
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.62))
             }

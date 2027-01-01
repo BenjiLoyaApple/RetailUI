@@ -39,7 +39,7 @@ SwiftUI components for a store app, from the catalog to the packed order. More t
 | [Cards, badges and pickers](#cards-badges-and-pickers) | `Card` `.card()` `Badge` `ChipPicker` `.pressable` |
 | [Messages and loading](#messages-and-loading) | `Toast` `.skeleton()` |
 | [Surfaces](#surfaces) | `.photoTile()` `.glassTile()` `SheenSurface` `GlowBackground` `MapTileBackground` |
-| [Motion and text](#motion-and-text) | `AnimatedNumberText` `GoldText` `RevealTextRenderer` `.fog()` `.phraseStyle()` `ParticleBurst` `TiltReader` |
+| [Motion and text](#motion-and-text) | `SymbolText` `AnimatedNumberText` `GoldText` `RevealTextRenderer` `.fog()` `.phraseStyle()` `ParticleBurst` `TiltReader` |
 
 RetailUI has no dependencies.
 
@@ -57,7 +57,7 @@ https://github.com/BenjiLoyaApple/RetailUI
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.6.6")
+    .package(url: "https://github.com/BenjiLoyaApple/RetailUI", from: "0.7.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: ["RetailUI"])
@@ -94,6 +94,17 @@ ScrollView {
     }
 }
 ```
+
+### Currency signs
+
+A new currency sign, such as the dirham's `U+20C3`, is missing from the system font and shows as an empty box. Give the components a custom symbol for it once, at the root:
+
+```swift
+ContentView()
+    .environment(\.textSymbols, ["\u{20C3}": Image("dirham", label: Text("AED"))])
+```
+
+Every price in a component then draws the symbol in the size, weight and color of its text. In your own views use `SymbolText(price)` instead of `Text(price)`. System alerts, menus and notifications can't show the image: write the currency code there.
 
 ## Rules
 

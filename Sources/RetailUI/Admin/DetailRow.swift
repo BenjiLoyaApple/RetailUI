@@ -30,7 +30,7 @@ public struct DetailRow: View {
                 Text(title)
             }
             Spacer(minLength: 4)
-            Text(value)
+            SymbolText(value)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
                 .multilineTextAlignment(.trailing)
@@ -71,7 +71,7 @@ public struct AddressRow: View {
                 Text(label)
                     .font(.subheadline.weight(.semibold))
                 if let note {
-                    Text(note)
+                    SymbolText(note)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }

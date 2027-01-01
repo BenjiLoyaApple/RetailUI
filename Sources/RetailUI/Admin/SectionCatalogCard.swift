@@ -87,7 +87,7 @@ public struct SectionCatalogCard<Photo: View, Chips: View>: View {
                     .controlSize(.small)
             }
             Spacer(minLength: 4)
-            Text(detail)
+            SymbolText(detail)
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

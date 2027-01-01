@@ -34,13 +34,13 @@ public struct ShareRow: View {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
                 if let detail {
-                    Text(detail)
+                    SymbolText(detail)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .layoutPriority(1)
                 }
                 Spacer(minLength: 8)
-                Text(value)
+                SymbolText(value)
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
                     .layoutPriority(1)

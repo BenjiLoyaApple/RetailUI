@@ -114,7 +114,7 @@ public struct ProductCard<Photo: View>: View {
     }
 
     private func badgeText(_ text: String) -> some View {
-        Text(text)
+        SymbolText(text)
             .font(.caption2)
             .fontWeight(.semibold)
             .padding(.horizontal, 8)

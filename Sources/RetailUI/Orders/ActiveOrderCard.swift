@@ -77,7 +77,7 @@ public struct ActiveOrderCard: View {
                     .minimumScaleFactor(0.7)
             }
 
-            Text(amount)
+            SymbolText(amount)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
 

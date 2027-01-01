@@ -44,7 +44,7 @@ public struct BottomButton: View {
 
     public var body: some View {
         Button(action: action) {
-            Text(title)
+            SymbolText(title)
                 .fontWeight(.medium)
                 .foregroundStyle(isDisabled ? .secondary : foreground ?? .canvas)
                 .contentTransition(.numericText())

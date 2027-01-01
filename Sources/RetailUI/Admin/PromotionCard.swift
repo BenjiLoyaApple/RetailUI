@@ -88,14 +88,14 @@ public struct PromotionCard<Cover: View>: View {
 
             Spacer(minLength: 4)
 
-            Text(title)
+            SymbolText(title)
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(.white)
                 .lineLimit(2)
                 .help(title)
 
             if let subtitle, !subtitle.isEmpty {
-                Text(subtitle)
+                SymbolText(subtitle)
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.9))
                     .lineLimit(1)
@@ -123,7 +123,7 @@ public struct PromotionCard<Cover: View>: View {
                         .monospaced()
                 }
                 if let discount {
-                    Text(discount)
+                    SymbolText(discount)
                 }
                 Spacer(minLength: 0)
 

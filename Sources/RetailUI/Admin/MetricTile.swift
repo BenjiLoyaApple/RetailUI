@@ -75,7 +75,7 @@ public struct MetricTile: View {
             .minimumScaleFactor(0.65)
 
             if let detail {
-                Text(detail)
+                SymbolText(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
